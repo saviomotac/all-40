@@ -1,0 +1,1 @@
+claude --plugin-dir D:\desenvolvimento\repositorios\smc-corp\smc-claude-plugin
