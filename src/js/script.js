@@ -90,26 +90,29 @@ window.alline40PlayGrito = function () {
   const doneEl = document.getElementById('rsvp-done');
   const doneText = document.getElementById('rsvp-done-text');
   const nomeInput = document.getElementById('rsvp-nome');
-  const acompanhantesInput = document.getElementById('rsvp-acompanhantes');
+  const adultosInput = document.getElementById('rsvp-adultos');
+  const criancasInput = document.getElementById('rsvp-criancas');
   const recadoInput = document.getElementById('rsvp-recado');
-  const decBtn = document.getElementById('rsvp-dec');
-  const incBtn = document.getElementById('rsvp-inc');
   const errorEl = document.getElementById('rsvp-error');
   const submitBtn = document.getElementById('rsvp-submit');
   if (!form) return;
 
-  function clampAcompanhantes(n) {
-    return Math.min(10, Math.max(0, n));
+  function setupCounter(input, min, decId, incId) {
+    const decBtn = document.getElementById(decId);
+    const incBtn = document.getElementById(incId);
+    function clamp(n) {
+      return Math.min(10, Math.max(min, n));
+    }
+    decBtn.addEventListener('click', function () {
+      input.value = String(clamp((parseInt(input.value, 10) || 0) - 1));
+    });
+    incBtn.addEventListener('click', function () {
+      input.value = String(clamp((parseInt(input.value, 10) || 0) + 1));
+    });
   }
 
-  decBtn.addEventListener('click', function () {
-    const n = clampAcompanhantes((parseInt(acompanhantesInput.value, 10) || 0) - 1);
-    acompanhantesInput.value = String(n);
-  });
-  incBtn.addEventListener('click', function () {
-    const n = clampAcompanhantes((parseInt(acompanhantesInput.value, 10) || 0) + 1);
-    acompanhantesInput.value = String(n);
-  });
+  setupCounter(adultosInput, 1, 'rsvp-adultos-dec', 'rsvp-adultos-inc');
+  setupCounter(criancasInput, 0, 'rsvp-criancas-dec', 'rsvp-criancas-inc');
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -136,7 +139,8 @@ window.alline40PlayGrito = function () {
 
     const dados = {
       nome,
-      acompanhantes: acompanhantesInput.value || '0',
+      adultos: adultosInput.value || '1',
+      criancas: criancasInput.value || '0',
       recado: recadoInput.value.trim(),
       data: new Date().toLocaleString('pt-BR'),
     };

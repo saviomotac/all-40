@@ -14,14 +14,11 @@
 <!-- HERO -->
 <section class="hero" data-screen-label="Hero">
   <div class="hero-bg" aria-hidden="true">
-    <img src="../alline.png" alt="">
     <div class="hero-bg-tint"></div>
   </div>
-  <div class="hero-glow" aria-hidden="true">
-    <img src="../alline.png" alt="">
-  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-card">
-    <img src="../alline.png" alt="Convite: Alline 40 anos — domingo, 06 de setembro, às 13h, Azuza, R. Prisco Medeiros, 1871, Ininga">
+    <img src="img/alline.png" alt="Convite: Alline 40 anos — domingo, 06 de setembro, às 13h, Azuza, R. Prisco Medeiros, 1871, Ininga">
     <div class="hero-actions">
       <a href="#rsvp" class="btn-pill">Confirmar presença</a>
       <a href="https://www.google.com/maps/search/?api=1&query=Azuza+R.+Prisco+Medeiros+1871+Ininga+Teresina+PI" target="_blank" rel="noopener" class="btn-pill wide">Como chegar</a>
@@ -64,13 +61,23 @@
         <input class="field-input" id="rsvp-nome" name="nome" placeholder="Seu nome" autocomplete="name">
       </label>
 
-      <label class="field-label">Acompanhantes
-        <div class="counter">
-          <button type="button" class="counter-btn" id="rsvp-dec" aria-label="Diminuir acompanhantes">−</button>
-          <input type="number" class="counter-input" id="rsvp-acompanhantes" name="acompanhantes" inputmode="numeric" min="0" max="10" value="0">
-          <button type="button" class="counter-btn" id="rsvp-inc" aria-label="Aumentar acompanhantes">+</button>
-        </div>
-      </label>
+      <div class="field-row">
+        <label class="field-label">Adultos
+          <div class="counter">
+            <button type="button" class="counter-btn" id="rsvp-adultos-dec" aria-label="Diminuir adultos">−</button>
+            <input type="number" class="counter-input" id="rsvp-adultos" name="adultos" inputmode="numeric" min="1" max="10" value="1">
+            <button type="button" class="counter-btn" id="rsvp-adultos-inc" aria-label="Aumentar adultos">+</button>
+          </div>
+        </label>
+
+        <label class="field-label">Crianças
+          <div class="counter">
+            <button type="button" class="counter-btn" id="rsvp-criancas-dec" aria-label="Diminuir crianças">−</button>
+            <input type="number" class="counter-input" id="rsvp-criancas" name="criancas" inputmode="numeric" min="0" max="10" value="0">
+            <button type="button" class="counter-btn" id="rsvp-criancas-inc" aria-label="Aumentar crianças">+</button>
+          </div>
+        </label>
+      </div>
 
       <label class="field-label">Recadinho para a Alline
         <textarea class="field-textarea" id="rsvp-recado" name="recado" rows="3" placeholder="Opcional"></textarea>
@@ -91,8 +98,8 @@
   </div>
 </footer>
 
-<audio id="alline40-audio" src="../secret-garden-cafe.mp3" loop preload="auto" playsinline style="display: none;"></audio>
-<audio id="alline40-grito" src="../grito.mp3" preload="auto" style="display: none;"></audio>
+<audio id="alline40-audio" src="audio/secret-garden-cafe.mp3" loop preload="auto" playsinline style="display: none;"></audio>
+<audio id="alline40-grito" src="audio/grito.mp3" preload="auto" style="display: none;"></audio>
 
 <script src="js/script.js" defer></script>
 </body>
