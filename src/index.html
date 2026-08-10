@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alline · 40 anos</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="petals"></div>
+
+<!-- HERO -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="../alline.png" alt="">
+    <div class="hero-bg-tint"></div>
+  </div>
+  <div class="hero-glow" aria-hidden="true">
+    <img src="../alline.png" alt="">
+  </div>
+  <div class="hero-card">
+    <img src="../alline.png" alt="Convite: Alline 40 anos — domingo, 06 de setembro, às 13h, Azuza, R. Prisco Medeiros, 1871, Ininga">
+    <div class="hero-actions">
+      <a href="#rsvp" class="btn-pill">Confirmar presença</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Azuza+R.+Prisco+Medeiros+1871+Ininga+Teresina+PI" target="_blank" rel="noopener" class="btn-pill wide">Como chegar</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section class="section-local" data-screen-label="Local">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="section-kicker">Onde vai ser</div>
+      <h2 class="section-title">AZUZA</h2>
+      <p class="section-subtitle">R. Prisco Medeiros, 1871 · Ininga<br>Teresina · PI</p>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps?q=Azuza%2C%20R.%20Prisco%20Medeiros%2C%201871%20-%20Ininga%2C%20Teresina%20-%20PI&output=embed" width="100%" height="300" loading="lazy" title="Mapa do local"></iframe>
+    </div>
+    <div class="map-link">
+      <a href="https://www.google.com/maps/search/?api=1&query=Azuza+R.+Prisco+Medeiros+1871+Ininga+Teresina+PI" target="_blank" rel="noopener" class="btn-outline">Abrir no Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="section-rsvp" id="rsvp" data-screen-label="RSVP">
+  <div class="section-inner rsvp-wrap">
+    <div class="section-heading">
+      <div class="section-kicker">Confirme sua presença</div>
+      <p class="section-subtitle rsvp-subtitle">Preencha abaixo</p>
+    </div>
+
+    <div class="rsvp-done" id="rsvp-done" style="display: none;">
+      <div class="rsvp-done-title">Presença confirmada!</div>
+      <p class="rsvp-done-text" id="rsvp-done-text"></p>
+    </div>
+
+    <form class="rsvp-form" id="rsvp-form">
+      <label class="field-label">Nome completo
+        <input class="field-input" id="rsvp-nome" name="nome" placeholder="Seu nome" autocomplete="name">
+      </label>
+
+      <label class="field-label">Acompanhantes
+        <div class="counter">
+          <button type="button" class="counter-btn" id="rsvp-dec" aria-label="Diminuir acompanhantes">−</button>
+          <input type="number" class="counter-input" id="rsvp-acompanhantes" name="acompanhantes" inputmode="numeric" min="0" max="10" value="0">
+          <button type="button" class="counter-btn" id="rsvp-inc" aria-label="Aumentar acompanhantes">+</button>
+        </div>
+      </label>
+
+      <label class="field-label">Recadinho para a Alline
+        <textarea class="field-textarea" id="rsvp-recado" name="recado" rows="3" placeholder="Opcional"></textarea>
+      </label>
+
+      <div class="field-error" id="rsvp-error" style="display: none;"></div>
+
+      <button type="submit" class="btn-submit" id="rsvp-submit">Confirmar presença</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-name">Alline</div>
+    <div class="footer-years">40 ANOS</div>
+    <div class="footer-when">06 de setembro · 13h · Azuza</div>
+  </div>
+</footer>
+
+<audio id="alline40-audio" src="../secret-garden-cafe.mp3" loop preload="auto" playsinline style="display: none;"></audio>
+<audio id="alline40-grito" src="../grito.mp3" preload="auto" style="display: none;"></audio>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

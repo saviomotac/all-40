@@ -12,7 +12,10 @@ const MIME = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.woff2': 'font/woff2',
 };
 
 http.createServer((req, res) => {
